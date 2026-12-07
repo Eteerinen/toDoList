@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>To Do List</title>
+	</head>
+	<body>
+		<h1>To Do List</h1>
+		<form id="my_plans" action="getToDoList.html" method="get">
+			<div>
+				<label>PLAN 1: </label>
+				<input type="text" id="plan1"/>
+			</div>
+			<div>
+				<label>PLAN 2: </label>
+				<input type="text" id="plan2"/>
+			</div>
+			<div>
+				<label>PLAN 3: </label>
+				<input type="text" id="plan3"/>
+			</div>
+			<div>
+				<button type="reset">CLEAR ALL</button>
+				<button type="submit">SUBMIT</button>
+			</div>
+		</form>
+		<script>
+			const myPlans = document.getElementById("my_plans");
+			
+			myPlans.addEventListener("submit", (f) => {
+				const hasSet = confirm("Oletko varma?");
+				if(!hasSet) {
+					f.preventDefault();		// Cancel, stay on page
+				}
+			});
+		</script>
+	</body>
+</html>
