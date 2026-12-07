@@ -1,19 +1,87 @@
 <!DOCTYPE html>
 <html>
 	<head>
+		<link rel="stylesheet" href="styleOfGet.css">
 		<meta charset="utf-8">
 		<title></title>
 	</head>
 	<body>
-		<h1>SUOMI</h1>
+		<div id="div_username">
+			<label id="set_name"></label>
+			<label>'s To Do List</label>
+		</div>
+		<div id="div_tasks">
+			<div>
+				<input type="checkbox" id="check_plan1"/>
+				<label id="set_plan1"></label>
+			</div>
+			<div>
+				<input type="checkbox" id="check_plan2"/>
+				<label id="set_plan2"></label>
+			</div>
+			<div>
+				<input type="checkbox" id="check_plan3"/>
+				<label id="set_plan3"></label>
+			</div>
+		</div>
 		<script>
+			// Get value in the from of setToDoList.html
+			// Only useful after submit
 			const params = new URLSearchParams(location.search);
+			// Get value through their names
 			const planOne = params.get("plan_one");
 			const planTwo = params.get("plan_two");
 			const planThree = params.get("plan_three");
-			console.log(planOne);
-			console.log(planTwo);
-			console.log(planThree);
+			const myName = params.get("my_name");
+			
+			// Show the tasks
+			const setPlan1 = document.getElementById("set_plan1");
+			const setPlan2 = document.getElementById("set_plan2");
+			const setPlan3 = document.getElementById("set_plan3");
+			const setName = document.getElementById("set_name");
+			// textContent
+			setPlan1.textContent = "Plan 1: " + planOne;
+			setPlan2.textContent = "Plan 2: " + planTwo;
+			setPlan3.textContent = "Plan 3: " + planThree;
+			setName.textContent = myName;
+			
+			// Checkbox
+			const checkPlan1 = document.getElementById("check_plan1");
+			const checkPlan2 = document.getElementById("check_plan2");
+			const checkPlan3 = document.getElementById("check_plan3");
+			
+			let hasCompleted1 = false;
+			let hasCompleted2 = false;
+			let hasCompleted3 = false;
+			
+			function completeTask(setPlan, hasCompleted) {
+				if(!hasCompleted) {
+					hasCompleted = true;
+				}else {
+					hasCompleted = false;
+				}
+				if(hasCompleted) {
+					setPlan.style.color = "gray";
+					// Don't reuse "", using '' instead
+					setPlan.style.textDecoration = 'line-through';
+				}else {
+					setPlan.style.color = "#002F6C";
+					setPlan.style.textDecoration = 'none';
+				}
+			}
+			
+			checkPlan1.addEventListener("change", () => {
+				completeTask(setPlan1, hasCompleted1);
+				hasCompleted1 = !hasCompleted1;
+			});
+			checkPlan2.addEventListener("change", () => {
+				completeTask(setPlan2, hasCompleted2);
+				hasCompleted2 = !hasCompleted2;
+			});
+			checkPlan3.addEventListener("change", () => {
+				completeTask(setPlan3, hasCompleted3);
+				hasCompleted3 = !hasCompleted3;
+			});
 		</script>
 	</body>
 </html>

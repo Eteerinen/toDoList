@@ -8,6 +8,10 @@
 		<h1>To Do List</h1>
 		<form id="my_plans" action="getToDoList.html" method="get">
 			<div>
+				<label>NAME: </label>
+				<input type="text" id="username" name="my_name"/>
+			</div>
+			<div>
 				<label>PLAN 1: </label>
 				<input type="text" id="plan1" name="plan_one"/>
 			</div>
@@ -26,10 +30,7 @@
 		</form>
 		<script>
 			const myPlans = document.getElementById("my_plans");
-			const valueOfPlan1 = document.getElementById("plan1").value;
-			const valueOfPlan2 = document.getElementById("plan2").value;
-			const valueOfPlan3 = document.getElementById("plan3").value;
-			
+
 			myPlans.addEventListener("submit", (f) => {
 				const hasSet = confirm("Oletko varma?");
 				if(!hasSet) {
