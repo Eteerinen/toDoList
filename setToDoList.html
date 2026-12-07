@@ -9,15 +9,15 @@
 		<form id="my_plans" action="getToDoList.html" method="get">
 			<div>
 				<label>PLAN 1: </label>
-				<input type="text" id="plan1"/>
+				<input type="text" id="plan1" name="plan_one"/>
 			</div>
 			<div>
 				<label>PLAN 2: </label>
-				<input type="text" id="plan2"/>
+				<input type="text" id="plan2" name="plan_two"/>
 			</div>
 			<div>
 				<label>PLAN 3: </label>
-				<input type="text" id="plan3"/>
+				<input type="text" id="plan3" name="plan_three"/>
 			</div>
 			<div>
 				<button type="reset">CLEAR ALL</button>
@@ -26,6 +26,9 @@
 		</form>
 		<script>
 			const myPlans = document.getElementById("my_plans");
+			const valueOfPlan1 = document.getElementById("plan1").value;
+			const valueOfPlan2 = document.getElementById("plan2").value;
+			const valueOfPlan3 = document.getElementById("plan3").value;
 			
 			myPlans.addEventListener("submit", (f) => {
 				const hasSet = confirm("Oletko varma?");
