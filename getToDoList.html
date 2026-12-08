@@ -59,7 +59,7 @@
 					hasCompleted = true;
 				}else {
 					hasCompleted = false;
-				}
+				}		
 				if(hasCompleted) {
 					setPlan.style.color = "gray";
 					// Don't reuse "", using '' instead
@@ -70,15 +70,29 @@
 				}
 			}
 			
-			checkPlan1.addEventListener("change", () => {
+			checkPlan1.addEventListener("change", (f) => {
+				// Mis-touch prevention
+				const hasChanged1 = confirm("Oletko valmis?");
+				if(!hasChanged1) {
+					f.preventDefault();
+				}
+				// Change between completed and incomplete
 				completeTask(setPlan1, hasCompleted1);
 				hasCompleted1 = !hasCompleted1;
 			});
 			checkPlan2.addEventListener("change", () => {
+				const hasChanged2 = confirm("Oletko valmis?");
+				if(!hasChanged2) {
+					f.preventDefault();
+				}
 				completeTask(setPlan2, hasCompleted2);
 				hasCompleted2 = !hasCompleted2;
 			});
 			checkPlan3.addEventListener("change", () => {
+				const hasChanged3 = confirm("Oletko valmis?");
+				if(!hasChanged3) {
+					f.preventDefault();
+				}
 				completeTask(setPlan3, hasCompleted3);
 				hasCompleted3 = !hasCompleted3;
 			});
